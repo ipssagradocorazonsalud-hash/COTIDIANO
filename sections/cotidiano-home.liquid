@@ -514,7 +514,7 @@
 
   {%- capture cinta_items -%}
     <span class="ct-ci"><svg viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envío nacional <small>con guía de rastreo</small></span><span class="ct-cs">✦</span>
-    <span class="ct-ci"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.2c0 4.6-3.2 8.2-7.5 9.8-4.3-1.6-7.5-5.2-7.5-9.8V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg>Compra protegida <small>en línea o contra entrega</small></span><span class="ct-cs">✦</span>
+    <span class="ct-ci"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.2c0 4.6-3.2 8.2-7.5 9.8-4.3-1.6-7.5-5.2-7.5-9.8V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg>Compra protegida <small>pago en línea seguro</small></span><span class="ct-cs">✦</span>
     <span class="ct-ci"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5"/><path d="M20 16H5l3.5 3.5"/></svg>Cambio de talla <small>si no te queda</small></span><span class="ct-cs">✦</span>
     <span class="ct-ci"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Asesoría por WhatsApp <small>te ayudamos a elegir</small></span><span class="ct-cs">✦</span>
     <span class="ct-ci"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/></svg>Tallas 35 a 44 <small>hombre y mujer</small></span><span class="ct-cs">✦</span>
@@ -557,7 +557,7 @@
       assign colores = 'blanco:Blanco,negro:Negro,gris:Gris,azul:Azul,rosa:Rosa / lila,tierra:Tierra / café,colores:Colores' | split: ','
       assign svg_qv = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
       capture trust
-        echo '<div class="ct-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg>Contra entrega <span aria-hidden="true">·</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envío nacional</div>'
+        echo '<div class="ct-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg>Pago seguro <span aria-hidden="true">·</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envío nacional</div>'
       endcapture
     -%}
     <div class="ct-col-head">

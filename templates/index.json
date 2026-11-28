@@ -317,14 +317,14 @@
           "settings": {
             "estilo": "celeste",
             "lado": "izquierda",
-            "etiqueta": "Contra entrega",
+            "etiqueta": "Pago en línea",
             "titulo": "Pide hoy,",
             "titulo_acento": "paga al recibir",
             "texto": "Envío nacional con guía de rastreo. Si no te queda la talla, te ayudamos con el cambio.",
             "palabra": "",
             "boton": "Pedir por WhatsApp",
             "enlace": "",
-            "whatsapp_msg": "Hola Cotidiano Shoes, quiero hacer un pedido contra entrega"
+            "whatsapp_msg": "Hola Cotidiano Shoes, quiero hacer un pedido"
           }
         },
         "hero_regalo": {
@@ -347,7 +347,7 @@
           "settings": {
             "formato": "animado",
             "etiqueta": "Solo por Black Friday",
-            "texto": "Las zapatillas que querías, para estrenar ya. Envío a todo el país y pago contra entrega.",
+            "texto": "Las zapatillas que querías, para estrenar ya. Envío a todo el país y pago en línea seguro.",
             "boton": "Comprar ahora",
             "bf_linea1": "BLACK",
             "bf_linea2": "FRIDAY",
@@ -550,8 +550,8 @@
           "type": "beneficio",
           "settings": {
             "icono": "pago",
-            "titulo": "Paga como prefieras",
-            "texto": "En línea o contra entrega"
+            "titulo": "Pago seguro",
+            "texto": "Pago 100% en línea, rápido y seguro"
           }
         },
         "ben_3": {
