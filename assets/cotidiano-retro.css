@@ -293,5 +293,6 @@ body{background:var(--rt-blanco)}
   .rt-uni-grid.rt-uni-v{display:grid!important;grid-template-columns:repeat(2,1fr);gap:10px}
   .rt-uni-v > li{flex:none!important}
   .rt-uni-v > li:nth-child(7):last-child{grid-column:1/-1!important;justify-self:center;width:calc(50% - 5px)}
+  .rt-uni-v .rt-uni-card picture{display:block;height:100%}
   .rt-uni-v .rt-uni-card img{height:100%;object-fit:cover}
 }
