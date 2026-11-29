@@ -640,14 +640,14 @@
         "dest_dunk": {
           "type": "destacado",
           "settings": {
-            "producto": "dunk-panda",
+            "producto": "nike-dunk-low-azul-celeste",
             "logo_tema": "logo-nike.png",
             "marca": "Nike",
             "titulo": "Dunk Low",
-            "kicker": "Clásico de calle",
+            "kicker": "University Blue",
             "fondo": "#171916",
             "raya": "#D99A27",
-            "imagen_tema": "rt-dest-dunk.webp"
+            "imagen_tema": "rt-dest-dunk-azul.webp"
           }
         },
         "dest_newbalance": {
