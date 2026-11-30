@@ -1,0 +1,28 @@
+{%- comment -%}
+  COTIDIANO® · Segunda foto para el efecto al pasar el mouse en las tarjetas (rt-prod).
+  Busca la siguiente imagen del producto después de "img"; si es del mismo color (texto alternativo igual), mejor.
+  Recibe: p (producto), img (imagen principal). Imprime la etiqueta <img class="rt-img2"> o nada.
+{%- endcomment -%}
+{%- liquid
+  assign img2 = nil
+  assign vista = false
+  for m in p.images
+    if vista and img2 == nil
+      if m.alt == img.alt or img.alt == blank
+        assign img2 = m
+      endif
+    endif
+    if m.id == img.id
+      assign vista = true
+    endif
+  endfor
+  if img2 == nil and p.images.size > 1
+    for m in p.images
+      if m.id != img.id and m.alt == img.alt
+        assign img2 = m
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if img2 -%}{{ img2 | image_url: width: 600 | image_tag: alt: '', loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 700px) 46vw, 280px', class: 'rt-img2' }}{%- endif -%}
