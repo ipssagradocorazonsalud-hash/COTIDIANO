@@ -35,6 +35,13 @@
         <p class="ct-wel-fine">Compra mínima $190.000 · Un uso por cliente.</p>
         <span data-exito hidden></span>
       {%- else -%}
+        {%- comment -%} Paso 1: diseño de bienvenida (imagen). El botón dibujado lleva al paso 2 (correo) {%- endcomment -%}
+        <div class="ct-wel-arte" data-paso1>
+          <img src="{{ 'ct-bienvenida.webp' | asset_url }}" alt="¡Bienvenido a COTIDIANO! Te regalamos $20.000 COP de descuento en tu primera compra" width="900" height="1011">
+          <button type="button" class="ct-wel-arte-x" data-cerrar aria-label="Cerrar"></button>
+          <button type="button" class="ct-wel-arte-cta" data-ir-paso2>¡Quiero mi descuento!</button>
+        </div>
+        <div class="ct-wel-paso2" data-paso2 hidden>
         <p class="ct-wel-k">Primera compra</p>
         <h2 class="ct-wel-t" id="ctWelT">Te regalamos {{ regalo }}</h2>
         <p class="ct-wel-p">Déjanos tu correo y te damos el código para usarlo hoy en tus zapatillas.</p>
@@ -44,6 +51,7 @@
         {%- if form.errors -%}<p class="ct-wel-err" role="alert">Revisa tu correo e inténtalo de nuevo.</p><span data-exito hidden></span>{%- endif -%}
         <button type="button" class="ct-wel-no" data-cerrar>No, gracias</button>
         <p class="ct-wel-fine">Compra mínima $190.000 · Un uso por cliente.</p>
+        </div>
       {%- endif -%}
     {%- endform -%}
   </div>
@@ -55,9 +63,14 @@
   function leer(){try{return +localStorage.getItem(K)||0;}catch(e){return 0;}}
   function marcar(){try{localStorage.setItem(K,Date.now());}catch(e){}}
   function abrir(){if(abierto)return;abierto=true;w.hidden=false;document.documentElement.classList.add('ct-wel-on');marcar();
-    var f=w.querySelector('input[type=email],.ct-wel-code');f&&setTimeout(function(){f.focus();},60);}
+    var f=w.querySelector('[data-ir-paso2],.ct-wel-code');f&&setTimeout(function(){f.focus();},60);}
   function cerrar(){w.hidden=true;document.documentElement.classList.remove('ct-wel-on');}
   w.querySelectorAll('[data-cerrar]').forEach(function(b){b.addEventListener('click',cerrar);});
+  var p1=w.querySelector('[data-paso1]'),p2=w.querySelector('[data-paso2]'),ir=w.querySelector('[data-ir-paso2]');
+  function paso2(){if(!p1||!p2)return;p1.hidden=true;p2.hidden=false;w.classList.remove('ct-wel-con-arte');var e=p2.querySelector('input[type=email]');e&&e.focus();}
+  if(p1){w.classList.add('ct-wel-con-arte');}
+  if(ir)ir.addEventListener('click',paso2);
+  if(w.querySelector('.ct-wel-err')){paso2();}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!w.hidden)cerrar();});
   var c=w.querySelector('[data-copiar]');
   if(c)c.addEventListener('click',function(){var t=c.dataset.copiar;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){c.querySelector('small').textContent='¡Copiado!';}).catch(function(){});});
@@ -98,4 +111,14 @@
   .ct-wel-fine{margin:12px 0 0;font-size:.74rem;color:#5B6359}
   .ct-wel-err{margin:4px 0 8px;color:#B94D2D;font-size:.85rem}
   .ct-wel :focus-visible{outline:3px solid #D99A27;outline-offset:2px}
+  /* Paso 1 con el diseño de bienvenida */
+  .ct-wel-con-arte .ct-wel-box{width:min(460px,100%);padding:0;border:0;background:none;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .ct-wel-con-arte .ct-wel-box > .ct-wel-x{display:none}
+  .ct-wel-arte{position:relative;line-height:0;border-radius:18px;overflow:hidden}
+  .ct-wel-arte[hidden],.ct-wel-paso2[hidden]{display:none}
+  .ct-wel-arte img{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain}
+  .ct-wel-arte-x{position:absolute;left:89.5%;top:2.6%;width:7.5%;height:6.6%;border:0;border-radius:50%;background:transparent;cursor:pointer}
+  .ct-wel-arte-cta{position:absolute;left:22.5%;top:88.2%;width:54.5%;height:7.4%;border:0;border-radius:999px;background:transparent;color:transparent;font-size:1px;cursor:pointer}
+  .ct-wel-arte-cta:hover{box-shadow:0 0 0 3px rgba(87,170,230,.7)}
+  .ct-wel-arte button:focus-visible{outline:3px solid #D99A27;outline-offset:2px}
 </style>
