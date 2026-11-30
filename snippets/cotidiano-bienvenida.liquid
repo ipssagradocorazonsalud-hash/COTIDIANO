@@ -41,7 +41,11 @@
         <div class="ct-wel-arte" data-paso1>
           <img src="{{ 'ct-bienvenida.webp' | asset_url }}" alt="¡Bienvenido a COTIDIANO! Te regalamos $20.000 COP de descuento en tu primera compra" width="900" height="1011">
           <button type="button" class="ct-wel-arte-x" data-cerrar aria-label="Cerrar"></button>
-          <button type="button" class="ct-wel-arte-cta" data-ir-paso2>¡Quiero mi descuento!</button>
+          <button type="button" class="ct-wel-arte-cta" data-ir-paso2 tabindex="-1" aria-hidden="true">¡Quiero mi descuento!</button>
+          <div class="ct-wel-pie">
+            <button type="button" class="ct-wel-pie-btn" data-ir-paso2>¡Quiero mi descuento! <span aria-hidden="true">→</span></button>
+            <button type="button" class="ct-wel-pie-no" data-cerrar>Ahora no</button>
+          </div>
         </div>
         <div class="ct-wel-paso2" data-paso2 hidden>
         <p class="ct-wel-script">¡Ya casi es tuyo!</p>
@@ -65,13 +69,13 @@
   function leer(){try{return +localStorage.getItem(K)||0;}catch(e){return 0;}}
   function marcar(){try{localStorage.setItem(K,Date.now());}catch(e){}}
   function abrir(){if(abierto)return;abierto=true;w.hidden=false;document.documentElement.classList.add('ct-wel-on');marcar();
-    var f=w.querySelector('[data-ir-paso2],.ct-wel-code');f&&setTimeout(function(){f.focus();},60);}
+    var f=w.querySelector('.ct-wel-pie-btn,.ct-wel-code');f&&setTimeout(function(){f.focus();},60);}
   function cerrar(){w.hidden=true;document.documentElement.classList.remove('ct-wel-on');}
   w.querySelectorAll('[data-cerrar]').forEach(function(b){b.addEventListener('click',cerrar);});
-  var p1=w.querySelector('[data-paso1]'),p2=w.querySelector('[data-paso2]'),ir=w.querySelector('[data-ir-paso2]');
+  var p1=w.querySelector('[data-paso1]'),p2=w.querySelector('[data-paso2]'),ir=w.querySelectorAll('[data-ir-paso2]');
   function paso2(){if(!p1||!p2)return;p1.hidden=true;p2.hidden=false;w.classList.remove('ct-wel-con-arte');var e=p2.querySelector('input[type=email]');e&&e.focus();}
   if(p1){w.classList.add('ct-wel-con-arte');}
-  if(ir)ir.addEventListener('click',paso2);
+  ir.forEach(function(b){b.addEventListener('click',paso2);});
   if(w.querySelector('.ct-wel-err')){paso2();}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!w.hidden)cerrar();});
   var c=w.querySelector('[data-copiar]');
@@ -148,4 +152,14 @@
   .ct-wel-no{color:#444}
   .ct-wel-fine{color:#555;letter-spacing:.04em;text-transform:uppercase;font-size:.68rem}
   .ct-wel :focus-visible{outline-color:var(--az)}
+  /* Franja inferior con botones reales (como tarjeta) */
+  .ct-wel-con-arte .ct-wel-box{width:min(480px,100%);background:#fff;border-radius:22px}
+  .ct-wel-arte{border-radius:22px;background:#fff}
+  .ct-wel-arte img{max-height:calc(86vh - 86px)}
+  .ct-wel-pie{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 16px 16px;background:#fff;line-height:1.2}
+  .ct-wel-pie-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:0;border-radius:999px;background:#141414;color:#F4F3F0;font-family:'Anton','Oswald',Impact,sans-serif;font-size:1.1rem;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 0 #57AAE6;transition:transform .15s}
+  .ct-wel-pie-btn:hover{transform:translateY(-2px)}
+  .ct-wel-pie-no{border:0;background:none;font:inherit;font-size:.95rem;color:#555;cursor:pointer;padding:8px}
+  .ct-wel-pie-no:hover{color:#141414;text-decoration:underline}
+  @media(max-width:420px){.ct-wel-pie{gap:10px}.ct-wel-pie-btn{padding:12px 18px;font-size:1rem}}
 </style>
