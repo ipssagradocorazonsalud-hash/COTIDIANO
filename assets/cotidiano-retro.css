@@ -304,3 +304,14 @@ body{background:var(--rt-blanco)}
 /* Páginas de marca: menos tarjetas por fila para fotos más grandes (3 en computador, 2 en tablet) */
 @media(min-width:701px){.rt-mc .rt-wrap{max-width:1400px}.rt-mc-grid{grid-template-columns:repeat(3,1fr);gap:26px}.rt-mc .rt-prod b{font-size:1.05rem}}
 @media(min-width:701px) and (max-width:1000px){.rt-mc-grid{grid-template-columns:repeat(2,1fr)}}
+/* Tarjetas de marca con foto grande a todo el ancho (estilo galería): sin marco, foto vertical que llena la tarjeta */
+.rt-mc .rt-prod{background:none;box-shadow:none;padding:0;border-radius:0;text-align:left}
+.rt-mc .rt-prod:hover{transform:none;box-shadow:none}
+.rt-mc .rt-prod-img{aspect-ratio:4/5;border-radius:16px;margin-bottom:12px;background:#ece9e2}
+.rt-mc .rt-prod-img img,.rt-mc .rt-prod-img .rt-img2{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transition:transform .6s ease,opacity .35s ease}
+.rt-mc .rt-prod:hover .rt-prod-img img:first-child{transform:scale(1.03)}
+.rt-mc .rt-prod b{font-size:1.1rem;font-weight:600;margin-bottom:4px}
+.rt-mc .rt-prod .pr{font-size:1.05rem}
+.rt-mc-tag{top:14px;left:14px}
+@media(min-width:701px){.rt-mc-grid{gap:34px 22px}}
+@media(max-width:700px){.rt-mc .rt-prod{padding:0}.rt-mc .rt-prod-img{border-radius:12px;margin-bottom:8px}.rt-mc .rt-prod b{font-size:.92rem}.rt-mc .rt-prod .pr{font-size:.9rem}.rt-mc-tag{top:8px;left:8px}}
