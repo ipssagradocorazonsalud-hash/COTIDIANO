@@ -24,13 +24,13 @@
   <div class="ct-promo" role="status">
     {%- if n < min_pares -%}
       <p class="ct-promo-it">
-        <span class="ct-promo-ic" aria-hidden="true">🚚</span>
+        <span class="ct-promo-ic"><svg class="ct-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
         <span>Agrega otra zapatilla y el <b>domicilio te sale gratis</b>
         {%- if costo_domicilio > 0 %}: te ahorras <b>hasta {{ costo_domicilio | money_without_trailing_zeros }}</b>{% endif %}.</span>
       </p>
     {%- else -%}
       <p class="ct-promo-it ct-promo-ok">
-        <span class="ct-promo-ic" aria-hidden="true">✓</span>
+        <span class="ct-promo-ic"><svg class="ct-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
         <span>¡Tu <b>domicilio es gratis</b>!{% if costo_domicilio > 0 %} Te ahorras hasta {{ costo_domicilio | money_without_trailing_zeros }}.{% endif %}</span>
       </p>
     {%- endif -%}
@@ -48,12 +48,12 @@
     {%- if mostrar_cupon == false -%}
     {%- elsif total >= meta_cupon -%}
       <p class="ct-promo-it ct-promo-ok">
-        <span class="ct-promo-ic" aria-hidden="true">🎁</span>
+        <span class="ct-promo-ic"><svg class="ct-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1.5-3.5-5.5-3.5-5.5-1.2 0 1.2 2 1.2 5.5 1.2zM12 8.5c1.5-3.5 5.5-3.5 5.5-1.2 0 1.2-2 1.2-5.5 1.2z"/></svg></span>
         <span>Con esta compra recibes un <b>cupón de {{ valor_cupon | money_without_trailing_zeros }}</b> para tu próxima compra.</span>
       </p>
     {%- elsif total >= avisar_desde -%}
       <p class="ct-promo-it">
-        <span class="ct-promo-ic" aria-hidden="true">🎁</span>
+        <span class="ct-promo-ic"><svg class="ct-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1.5-3.5-5.5-3.5-5.5-1.2 0 1.2 2 1.2 5.5 1.2zM12 8.5c1.5-3.5 5.5-3.5 5.5-1.2 0 1.2-2 1.2-5.5 1.2z"/></svg></span>
         <span>Te faltan <b>{{ falta | money_without_trailing_zeros }}</b> para ganar un cupón de {{ valor_cupon | money_without_trailing_zeros }} en tu próxima compra.</span>
       </p>
     {%- endif -%}
@@ -64,6 +64,7 @@
     .ct-promo-ok{background:#102B20;color:#F2E6CF}
     .ct-promo-tot{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 12px;border:1.5px dashed rgba(16,43,32,.35);border-radius:12px;font-size:.86rem;color:#102B20}
     .ct-promo-tot-t{flex-basis:100%;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#B94D2D}
+    .ct-promo-ic svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .ct-promo-ic{flex:none;font-size:1.05rem;line-height:1.2}
   </style>
 {%- endif -%}
