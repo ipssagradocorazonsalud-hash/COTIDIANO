@@ -315,3 +315,6 @@ body{background:var(--rt-blanco)}
 .rt-mc-tag{top:14px;left:14px}
 @media(min-width:701px){.rt-mc-grid{gap:34px 22px}}
 @media(max-width:700px){.rt-mc .rt-prod{padding:0}.rt-mc .rt-prod-img{border-radius:12px;margin-bottom:8px}.rt-mc .rt-prod b{font-size:.92rem}.rt-mc .rt-prod .pr{font-size:.9rem}.rt-mc-tag{top:8px;left:8px}}
+/* Fotos aún más grandes: grilla más ancha (casi toda la pantalla) */
+@media(min-width:701px){.rt-mc .rt-wrap{max-width:1840px;padding:0 40px}.rt-mc-grid{gap:40px 26px}}
+@media(max-width:700px){.rt-mc .rt-wrap{padding:0 10px}.rt-mc-grid{gap:20px 10px}}
