@@ -318,3 +318,14 @@ body{background:var(--rt-blanco)}
 /* Fotos aún más grandes: grilla más ancha (casi toda la pantalla) */
 @media(min-width:701px){.rt-mc .rt-wrap{max-width:1840px;padding:0 40px}.rt-mc-grid{gap:40px 26px}}
 @media(max-width:700px){.rt-mc .rt-wrap{padding:0 10px}.rt-mc-grid{gap:20px 10px}}
+/* Más buscados (inicio): mismas tarjetas de foto grande que las colecciones */
+.rt-mb.rt-wrap{max-width:1840px;padding-left:40px;padding-right:40px}
+.rt-mb .rt-track{grid-auto-columns:calc((100% - 2*22px)/3);gap:22px}
+.rt-mb .rt-prod{background:none;box-shadow:none;padding:0;border-radius:0;text-align:left}
+.rt-mb .rt-prod:hover{transform:none;box-shadow:none}
+.rt-mb .rt-prod-img{aspect-ratio:4/5;border-radius:16px;margin-bottom:12px;background:#ece9e2}
+.rt-mb .rt-prod-img img,.rt-mb .rt-prod-img .rt-img2{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transition:transform .6s ease,opacity .35s ease}
+.rt-mb .rt-prod:hover .rt-prod-img img:first-child{transform:scale(1.03)}
+.rt-mb .rt-prod b{font-size:1.1rem;font-weight:600;margin-bottom:4px}
+.rt-mb .rt-arr{top:42%}
+@media(max-width:700px){.rt-mb.rt-wrap{padding-left:10px;padding-right:10px}.rt-mb .rt-track{grid-auto-columns:calc((100% - 10px)/1.6);gap:10px}.rt-mb .rt-prod b{font-size:.92rem}}
