@@ -105,37 +105,21 @@
     </div>
   </section>
 
-  {%- comment -%} 3 · Pares destacados (fotos reales de producto, sin retoque de color) {%- endcomment -%}
-  {%- if destacados.size > 0 -%}
-    <section class="rt-dest rt-wrap rt-rev" aria-label="Pares destacados">
-      {%- for b in destacados limit: 3 -%}{%- render 'cotidiano-dest-tarjeta', b: b -%}{%- endfor -%}
-    </section>
-  {%- endif -%}
-
-  {%- comment -%} 3 · Hombre y Mujer {%- endcomment -%}
-  {%- if colecciones.size > 0 -%}
-    <section class="rt-hm rt-wrap rt-rev" aria-label="Colecciones">
-      {%- for b in colecciones -%}
-        {%- assign c = b.settings.coleccion -%}
-        <a class="rt-hm-card rt-hm-c{{ forloop.index }}" href="{{ c.url | default: routes.all_products_collection_url }}" {{ b.shopify_attributes }}>
-          {%- if b.settings.imagen -%}{{ b.settings.imagen | image_url: width: 1200 | image_tag: alt: '', loading: 'lazy', widths: '600, 900, 1200', sizes: '(max-width: 700px) 100vw, 50vw' }}{%- endif -%}
-          <span class="rt-hm-txt">
-            <span class="rt-hm-k">Colección</span>
-            <span class="rt-hm-t rt-serif">{{ b.settings.titulo | escape }}</span>
-            {%- if c -%}<span class="rt-hm-n">{{ c.products_count }} modelos</span>{%- endif -%}
-            <span class="rt-btn rt-btn-sm">Ver colección <span aria-hidden="true">→</span></span>
-          </span>
-        </a>
-      {%- endfor -%}
-    </section>
-  {%- endif -%}
-
-  {%- comment -%} 4 · Segunda fila de pares destacados (reemplaza al producto protagonista) {%- endcomment -%}
-  {%- if destacados.size > 3 -%}
-    <section class="rt-dest rt-wrap rt-rev" aria-label="Más pares destacados">
-      {%- for b in destacados offset: 3 -%}{%- render 'cotidiano-dest-tarjeta', b: b -%}{%- endfor -%}
-    </section>
-  {%- endif -%}
+  {%- comment -%} 3 · Más zapatillas: grilla de fotos grandes (reemplaza los pares destacados) {%- endcomment -%}
+  {%- assign gcol = s.grid_coleccion | default: collections.all -%}
+  <section class="rt-mc rt-grid-inicio rt-rev" aria-labelledby="rtGridT">
+    <div class="rt-wrap">
+      <div class="rt-mb-head">
+        <h2 class="rt-h3 rt-serif" id="rtGridT">{{ s.grid_titulo | default: 'Encuentra tu par' | escape }}</h2>
+        <hr aria-hidden="true">
+        <a href="{{ gcol.url | default: routes.all_products_collection_url }}">Ver todas →</a>
+      </div>
+      <div class="rt-mc-grid">
+        {%- for p in gcol.products limit: s.grid_cantidad -%}{%- render 'cotidiano-mb-tarjeta', p: p, col: '' -%}{%- endfor -%}
+      </div>
+      <p class="rt-grid-mas"><a class="rt-btn rt-btn-dark" href="{{ gcol.url | default: routes.all_products_collection_url }}">Ver todas las zapatillas <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
 
   {%- comment -%} 5 · Beneficios {%- endcomment -%}
   {%- if beneficios.size > 0 -%}
@@ -248,6 +232,10 @@
     { "type": "text", "id": "pp_kicker", "label": "Antetítulo", "default": "Producto protagonista" },
     { "type": "header", "content": "Más buscados" },
     { "type": "text", "id": "mas_titulo", "label": "Título", "default": "Más buscados" },
+    { "type": "header", "content": "Grilla de zapatillas" },
+    { "type": "text", "id": "grid_titulo", "label": "Título", "default": "Encuentra tu par" },
+    { "type": "collection", "id": "grid_coleccion", "label": "Colección", "info": "Vacía = todo el catálogo." },
+    { "type": "range", "id": "grid_cantidad", "label": "Cantidad", "min": 6, "max": 48, "step": 3, "default": 24 },
     { "type": "collection", "id": "mas_coleccion", "label": "Colección", "info": "Vacía = todo el catálogo." },
     { "type": "textarea", "id": "mas_lista", "label": "Pares elegidos (uno por línea)", "info": "Formato: handle-del-producto | Color (el color es opcional). Si está vacío se usa la colección." },
     { "type": "header", "content": "Cierre de marca" },

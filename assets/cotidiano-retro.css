@@ -329,3 +329,7 @@ body{background:var(--rt-blanco)}
 .rt-mb .rt-prod b{font-size:1.1rem;font-weight:600;margin-bottom:4px}
 .rt-mb .rt-arr{top:42%}
 @media(max-width:700px){.rt-mb.rt-wrap{padding-left:10px;padding-right:10px}.rt-mb .rt-track{grid-auto-columns:calc((100% - 10px)/1.6);gap:10px}.rt-mb .rt-prod b{font-size:.92rem}}
+/* Grilla de zapatillas del inicio (mismas tarjetas grandes) */
+.rt-grid-inicio{background:var(--rt-blanco)}
+.rt-grid-inicio .rt-mb-head{margin-bottom:24px}
+.rt-grid-mas{text-align:center;margin:36px 0 0}
