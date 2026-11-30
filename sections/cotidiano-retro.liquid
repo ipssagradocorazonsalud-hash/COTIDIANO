@@ -112,10 +112,29 @@
       <div class="rt-mb-head">
         <h2 class="rt-h3 rt-serif" id="rtGridT">{{ s.grid_titulo | default: 'Encuentra tu par' | escape }}</h2>
         <hr aria-hidden="true">
-        <a href="{{ gcol.url | default: routes.all_products_collection_url }}">Ver todas →</a>
+        <a href="{{ s.grid_coleccion.url | default: routes.all_products_collection_url }}">Ver todas →</a>
       </div>
       <div class="rt-mc-grid">
-        {%- for p in gcol.products limit: s.grid_cantidad -%}{%- render 'cotidiano-mb-tarjeta', p: p, col: '' -%}{%- endfor -%}
+        {%- if s.grid_coleccion != blank -%}
+          {%- for p in gcol.products limit: s.grid_cantidad -%}{%- render 'cotidiano-mb-tarjeta', p: p, col: '' -%}{%- endfor -%}
+        {%- else -%}
+          {%- comment -%} Intercaladas: Nike Running, On, Salomon (una de cada una, en ese orden) {%- endcomment -%}
+          {%- liquid
+            assign c1 = collections['nike-running'].products
+            assign c2 = collections['on'].products
+            assign c3 = collections['salomon'].products
+            assign total = 0
+            assign vueltas = s.grid_cantidad | default: 24
+          -%}
+          {%- for i in (0..vueltas) -%}
+            {%- if total >= vueltas -%}{%- break -%}{%- endif -%}
+            {%- if c1[i] -%}{%- render 'cotidiano-mb-tarjeta', p: c1[i], col: '' -%}{%- assign total = total | plus: 1 -%}{%- endif -%}
+            {%- if total >= vueltas -%}{%- break -%}{%- endif -%}
+            {%- if c2[i] -%}{%- render 'cotidiano-mb-tarjeta', p: c2[i], col: '' -%}{%- assign total = total | plus: 1 -%}{%- endif -%}
+            {%- if total >= vueltas -%}{%- break -%}{%- endif -%}
+            {%- if c3[i] -%}{%- render 'cotidiano-mb-tarjeta', p: c3[i], col: '' -%}{%- assign total = total | plus: 1 -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
       </div>
       <p class="rt-grid-mas"><a class="rt-btn rt-btn-dark" href="{{ gcol.url | default: routes.all_products_collection_url }}">Ver todas las zapatillas <span aria-hidden="true">→</span></a></p>
     </div>
