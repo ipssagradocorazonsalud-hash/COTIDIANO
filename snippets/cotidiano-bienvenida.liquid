@@ -20,6 +20,8 @@
 -%}
 
 {%- if mostrar_ventana -%}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap" media="print" onload="this.media='all'">
 <div class="ct-wel" id="ctWel" hidden>
   <div class="ct-wel-bg" data-cerrar></div>
   <div class="ct-wel-box" role="dialog" aria-modal="true" aria-labelledby="ctWelT">
@@ -27,11 +29,11 @@
     {%- form 'customer', id: 'ctWelForm', class: 'ct-wel-form' -%}
       <input type="hidden" name="contact[tags]" value="newsletter,bienvenida">
       {%- if form.posted_successfully? -%}
-        <p class="ct-wel-k">¡Bienvenido a COTIDIANO!</p>
-        <h2 class="ct-wel-t" id="ctWelT">Tu regalo: {{ regalo }}</h2>
+        <p class="ct-wel-script">¡Bienvenido a Cotidiano!</p>
+        <h2 class="ct-wel-t" id="ctWelT"><span class="ct-wel-tag">Tu regalo</span><span class="ct-wel-monto">{{ regalo }} <small>COP</small></span></h2>
         <p class="ct-wel-p">Usa este código en tu primera compra:</p>
         <button type="button" class="ct-wel-code" data-copiar="{{ codigo }}">{{ codigo }} <small>Copiar</small></button>
-        <a class="ct-wel-btn" href="/discount/{{ codigo }}?redirect=/collections/all">Aplicar y comprar →</a>
+        <a class="ct-wel-btn" href="/discount/{{ codigo }}?redirect=/collections/all">Aplicar y comprar <span aria-hidden="true">→</span></a>
         <p class="ct-wel-fine">Compra mínima $190.000 · Un uso por cliente.</p>
         <span data-exito hidden></span>
       {%- else -%}
@@ -42,12 +44,12 @@
           <button type="button" class="ct-wel-arte-cta" data-ir-paso2>¡Quiero mi descuento!</button>
         </div>
         <div class="ct-wel-paso2" data-paso2 hidden>
-        <p class="ct-wel-k">Primera compra</p>
-        <h2 class="ct-wel-t" id="ctWelT">Te regalamos {{ regalo }}</h2>
-        <p class="ct-wel-p">Déjanos tu correo y te damos el código para usarlo hoy en tus zapatillas.</p>
+        <p class="ct-wel-script">¡Ya casi es tuyo!</p>
+        <h2 class="ct-wel-t" id="ctWelT"><span class="ct-wel-tag">Te regalamos</span><span class="ct-wel-monto">{{ regalo }} <small>COP</small></span><span class="ct-wel-cinta">de descuento</span></h2>
+        <p class="ct-wel-p">Déjanos tu correo y te enviamos el código para usarlo hoy en tu primera compra.</p>
         <label class="ct-wel-sr" for="ctWelEmail">Correo electrónico</label>
         <input id="ctWelEmail" type="email" name="contact[email]" placeholder="Tu correo" autocomplete="email" required>
-        <button type="submit" class="ct-wel-btn">Quiero mi regalo</button>
+        <button type="submit" class="ct-wel-btn">¡Quiero mi descuento! <span aria-hidden="true">→</span></button>
         {%- if form.errors -%}<p class="ct-wel-err" role="alert">Revisa tu correo e inténtalo de nuevo.</p><span data-exito hidden></span>{%- endif -%}
         <button type="button" class="ct-wel-no" data-cerrar>No, gracias</button>
         <p class="ct-wel-fine">Compra mínima $190.000 · Un uso por cliente.</p>
@@ -121,4 +123,27 @@
   .ct-wel-arte-cta{position:absolute;left:22.5%;top:88.2%;width:54.5%;height:7.4%;border:0;border-radius:999px;background:transparent;color:transparent;font-size:1px;cursor:pointer}
   .ct-wel-arte-cta:hover{box-shadow:0 0 0 3px rgba(87,170,230,.7)}
   .ct-wel-arte button:focus-visible{outline:3px solid #D99A27;outline-offset:2px}
+  /* Estilo del diseño de bienvenida (papel, ajedrez, azul y negro) para el correo y el código */
+  .ct-wel-box{--az:#57AAE6;--ng:#141414;background:#ECEAE4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color:var(--ng);border:0;border-radius:18px;overflow:hidden;padding:52px 26px 44px}
+  .ct-wel-box::before,.ct-wel-box::after{content:'';position:absolute;left:0;right:0;height:22px;background:repeating-conic-gradient(var(--ng) 0 25%,#ECEAE4 0 50%) 0 0/22px 22px;opacity:.9}
+  .ct-wel-box::before{top:0;clip-path:polygon(0 0,62% 0,48% 100%,0 100%)}
+  .ct-wel-box::after{bottom:0;clip-path:polygon(55% 0,100% 0,100% 100%,40% 100%)}
+  .ct-wel-con-arte .ct-wel-box::before,.ct-wel-con-arte .ct-wel-box::after{display:none}
+  .ct-wel-x{top:26px;right:14px;width:38px;height:38px;border-radius:50%;background:#F4F3F0;box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:1.5rem;color:var(--ng);z-index:2}
+  .ct-wel-script{margin:0;font-family:'Permanent Marker','Fraunces',cursive;font-size:1.9rem;line-height:1.1;transform:rotate(-3deg);background:linear-gradient(transparent 38%,rgba(87,170,230,.75) 38% 86%,transparent 86%);display:inline-block;padding:0 10px}
+  .ct-wel-t{margin:14px 0 10px;font-family:'Anton','Oswald',Impact,sans-serif;font-style:normal;font-weight:400;line-height:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ng)}
+  .ct-wel-tag{font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;background:#F4F3F0;padding:4px 14px;transform:rotate(-2deg);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .ct-wel-monto{font-size:3.1rem;color:#F4F3F0;background:var(--ng);padding:6px 18px 4px;transform:rotate(-1.5deg);border-radius:4px;box-shadow:0 0 0 3px var(--az) inset}
+  .ct-wel-monto small{font-size:.5em}
+  .ct-wel-cinta{font-size:1.25rem;text-transform:uppercase;background:var(--az);padding:4px 16px;transform:rotate(1.5deg)}
+  .ct-wel-p{font-size:.92rem;font-weight:600;letter-spacing:.02em;color:#2a2a2a}
+  .ct-wel-form input[type=email]{border:2px solid var(--ng);background:#F8F7F4;border-radius:999px}
+  .ct-wel-btn{background:var(--ng);color:#F4F3F0;font-family:'Anton','Oswald',Impact,sans-serif;font-weight:400;font-size:1.15rem;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 5px 0 var(--az)}
+  .ct-wel-btn:hover{background:#000}
+  .ct-wel-code{border:2px dashed var(--ng);background:#F8F7F4;font-family:'Anton','Oswald',Impact,sans-serif;font-weight:400;letter-spacing:.1em}
+  .ct-wel-code small{color:#2f86c8}
+  .ct-wel-no{color:#444}
+  .ct-wel-fine{color:#555;letter-spacing:.04em;text-transform:uppercase;font-size:.68rem}
+  .ct-wel :focus-visible{outline-color:var(--az)}
 </style>
