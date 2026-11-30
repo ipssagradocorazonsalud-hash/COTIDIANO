@@ -333,3 +333,5 @@ body{background:var(--rt-blanco)}
 .rt-grid-inicio{background:var(--rt-blanco)}
 .rt-grid-inicio .rt-mb-head{margin-bottom:24px}
 .rt-grid-mas{text-align:center;margin:36px 0 0}
+/* Fotos cuadradas: el catálogo usa fotos 1:1, así se ven completas (sin cortar la marca COTIDIANO) */
+.rt-mc .rt-prod-img,.rt-mb .rt-prod-img{aspect-ratio:1/1}
