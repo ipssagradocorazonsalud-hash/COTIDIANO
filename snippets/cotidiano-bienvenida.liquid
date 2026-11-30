@@ -78,6 +78,8 @@
   if(c)c.addEventListener('click',function(){var t=c.dataset.copiar;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){c.querySelector('small').textContent='¡Copiado!';}).catch(function(){});});
   /* Después de enviar el correo, Shopify recarga la página: se abre sola con el código (o el error) */
   if(w.querySelector('[data-exito]')||/customer_posted=true/.test(location.search)){abierto=false;abrir();return;}
+  /* ?bienvenida en la dirección: la muestra siempre (para revisarla) */
+  if(/[?&]bienvenida/.test(location.search)){setTimeout(abrir,300);return;}
   if(Date.now()-leer()<DIAS*864e5)return;
   setTimeout(abrir,800);
   document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)abrir();});
