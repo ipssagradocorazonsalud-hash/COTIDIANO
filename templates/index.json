@@ -601,7 +601,7 @@
         "dest_salomon": {
           "type": "destacado",
           "settings": {
-            "producto": "salomon-xt-6",
+            "producto": "salomon-xt-6-beige-cafe-crema",
             "logo_tema": "logo-salomon.png",
             "marca": "Salomon",
             "titulo": "XT-6",
@@ -697,7 +697,7 @@
         "com_titulo": "Haz parte de la comunidad",
         "com_texto": "Novedades, lanzamientos exclusivos, beneficios y mucho más.",
         "whatsapp": "573103081052",
-        "mas_lista": "salomon-xt-6 | Café\nsalomon-xt-6 | Negro\ntimberland-premium-6-inch-wheat\nadidas-samba-og | Blanco Negro\nair-force-1-blanco"
+        "mas_lista": "salomon-xt-6-beige-cafe-crema\nsalomon-xt-6-drift-9\ntimberland-premium-6-inch-wheat\nadidas-samba-og | Blanco Negro\nair-force-1-blanco"
       }
     }
   },
