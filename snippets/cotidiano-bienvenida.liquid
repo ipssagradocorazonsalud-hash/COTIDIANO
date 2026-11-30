@@ -2,7 +2,7 @@
   COTIDIANO® · Barra de beneficios (arriba de todo) + ventana de bienvenida con regalo para la primera compra.
   Se incluye desde layout/theme.liquid, antes del encabezado.
   - Barra: solo beneficios reales (domicilio gratis desde 2 pares, despacho el mismo día antes de las 12 m).
-  - Ventana: aparece a los 6 s (o al intentar salir en computador), una vez cada 7 días por visitante.
+  - Ventana: aparece apenas entra (0,8 s), una vez cada 7 días por visitante.
     Pide el correo (formulario de clientes de Shopify, etiqueta "bienvenida") y entrega el código.
     El código BIENVENIDO20 está creado en Shopify: $20.000 de descuento, compra mínima $190.000, un uso por cliente.
   No aparece en el carrito ni en la cuenta, ni para clientes con sesión iniciada que ya compraron.
@@ -71,7 +71,7 @@
   /* Después de enviar el correo, Shopify recarga la página: se abre sola con el código (o el error) */
   if(w.querySelector('[data-exito]')||/customer_posted=true/.test(location.search)){abierto=false;abrir();return;}
   if(Date.now()-leer()<DIAS*864e5)return;
-  setTimeout(abrir,6000);
+  setTimeout(abrir,800);
   document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)abrir();});
 })();
 </script>
