@@ -41,7 +41,7 @@
   endif
 -%}
 <div class="rt-prod">
-  <a class="rt-prod-img" href="{{ url }}" tabindex="-1" aria-hidden="true">{{ img | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', widths: '400, 600, 900', sizes: '(max-width: 700px) 50vw, 33vw' }}{%- render 'cotidiano-img2', p: p, img: img -%}</a>
+  <a class="rt-prod-img" href="{{ url }}" tabindex="-1" aria-hidden="true">{{ img | image_url: width: 500 | image_tag: alt: '', loading: 'lazy', widths: '300, 500', sizes: '(max-width: 900px) 45vw, 280px' }}{%- render 'cotidiano-img2', p: p, img: img -%}</a>
   <b><a href="{{ url }}">{{ nombre | escape }}</a></b>
   <span class="pr">{{ vref.price | money_without_trailing_zeros }}</span>{%- if vref.compare_at_price > vref.price -%}<s>{{ vref.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
 </div>
