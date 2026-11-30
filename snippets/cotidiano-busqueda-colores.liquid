@@ -16,7 +16,35 @@
         assign cvals = o.values
       endif
     endfor
-    if cvals == ''
+    # COTIDIANO: si ninguna foto corresponde a un color (texto alternativo o foto de variante), una sola tarjeta para no repetir la misma foto
+            if cvals != ''
+              assign hay_foto_color = false
+              for v in p.variants
+                if v.featured_image
+                  assign hay_foto_color = true
+                  break
+                endif
+              endfor
+              unless hay_foto_color
+                for col in cvals
+                  assign cd = col | downcase
+                  for m in p.images
+                    assign ad = m.alt | downcase
+                    if ad contains cd
+                      assign hay_foto_color = true
+                      break
+                    endif
+                  endfor
+                  if hay_foto_color
+                    break
+                  endif
+                endfor
+              endunless
+              unless hay_foto_color
+                assign cvals = ''
+              endunless
+            endif
+            if cvals == ''
       assign cvals = '_unica_' | split: ','
     endif
   -%}
