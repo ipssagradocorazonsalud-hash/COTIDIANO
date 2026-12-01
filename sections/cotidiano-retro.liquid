@@ -115,7 +115,7 @@
         <a href="{{ s.grid_coleccion.url | default: routes.all_products_collection_url }}">Ver todas →</a>
       </div>
       <div class="rt-mc-grid">
-        {%- if s.grid_coleccion != blank -%}
+        {%- if s.grid_coleccion != blank or collections['nike-running'].products_count == 0 -%}
           {%- for p in gcol.products limit: s.grid_cantidad -%}{%- render 'cotidiano-mb-tarjeta', p: p, col: '' -%}{%- endfor -%}
         {%- else -%}
           {%- comment -%} Intercaladas: Nike Running, On, Salomon (una de cada una, en ese orden) {%- endcomment -%}
