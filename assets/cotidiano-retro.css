@@ -340,4 +340,4 @@ body{background:var(--rt-blanco)}
 .rt-hero-navidad .rt-hero-cta{left:6.2%;top:69%;width:21%;height:7.2%;background:var(--rt-verde);color:var(--rt-crema)}
 .rt-nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .rt-hero-navidad .rt-hero-cta{z-index:3}
-@media(max-width:749px){.rt-hero-navidad .rt-hero-cta{display:none}.rt-hero-navidad .rt-nieve{height:calc(100% - 30px)}.rt-hero-navidad .rt-hero-cta-m{background:var(--rt-verde);color:var(--rt-crema)}}
+@media(max-width:749px){.rt-hero-navidad .rt-hero-cta{display:none}.rt-hero-navidad .rt-hero-cta-m{translate:none;margin:12px 16px 14px}.rt-hero-navidad .rt-nieve{height:calc(100% - 30px)}.rt-hero-navidad .rt-hero-cta-m{background:var(--rt-verde);color:var(--rt-crema)}}
