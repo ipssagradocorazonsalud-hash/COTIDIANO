@@ -20,17 +20,38 @@
 
 <div class="rt">
   {%- comment -%} 1 · Hero {%- endcomment -%}
-  <section class="rt-hero rt-rev" aria-label="COTIDIANO, ofertas en tus marcas favoritas">
+  <section class="rt-hero rt-hero-navidad rt-rev" aria-label="COTIDIANO, ofertas en tus marcas favoritas">
     <h1 class="rt-sr">{{ s.hero_titulo | escape }}</h1>
     <a class="rt-hero-a" href="{{ s.hero_enlace | default: routes.all_products_collection_url }}" aria-label="{{ s.hero_boton | escape }}">
       {%- if s.hero_imagen -%}
         {{ s.hero_imagen | image_url: width: 2000 | image_tag: alt: s.hero_titulo, loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 2000', sizes: '100vw', class: 'rt-hero-img' }}
       {%- else -%}
-        <img class="rt-hero-img" src="{{ 'rt-hero.webp' | asset_url }}" srcset="{{ 'rt-hero-800.webp' | asset_url }} 800w, {{ 'rt-hero.webp' | asset_url }} 1670w" sizes="100vw" alt="{{ s.hero_titulo | escape }}" width="1670" height="941" fetchpriority="high" decoding="async">
+        <img class="rt-hero-img" src="{{ 'rt-hero-navidad.webp' | asset_url }}" srcset="{{ 'rt-hero-navidad-800.webp' | asset_url }} 800w, {{ 'rt-hero-navidad.webp' | asset_url }} 1672w" sizes="100vw" alt="Navidad en COTIDIANO. Regala estilo, camina a tu manera." width="1672" height="941" fetchpriority="high" decoding="async">
       {%- endif -%}
       <span class="rt-hero-cta">{{ s.hero_boton | escape }} <span aria-hidden="true">→</span></span>
       <span class="rt-hero-cta-m" aria-hidden="true">{{ s.hero_boton | escape }} →</span>
+      <canvas class="rt-nieve" aria-hidden="true"></canvas>
     </a>
+    <script>
+    (function(){
+      /* Copos de nieve cayendo sobre el hero de Navidad (solo mientras se ve; respeta "reducir movimiento") */
+      var cv=document.currentScript.parentNode.querySelector('.rt-nieve');if(!cv)return;
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),fl=[],vivo=false,raf=0,t=0;
+      function medir(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+      function copo(ini){var s=W/1000;return{x:Math.random()*W,y:ini?Math.random()*H:-10,r:(1+Math.random()*3)*Math.max(s,.6),v:(.35+Math.random()*.9)*Math.max(s,.6),f:Math.random()*6.28,d:.3+Math.random()*.8,a:.55+Math.random()*.45};}
+      function iniciar(){medir();fl=[];var n=Math.round(Math.min(160,W/8));for(var i=0;n>i;i++)fl.push(copo(true));}
+      function dib(){raf=0;if(!vivo)return;t+=.016;ctx.clearRect(0,0,W,H);
+        for(var i=0;fl.length>i;i++){var p=fl[i];p.y+=p.v;p.x+=Math.sin(t*p.d+p.f)*.45;
+          if(p.y>H+8){fl[i]=copo(false);continue;}
+          ctx.globalAlpha=p.a;ctx.fillStyle='#fff';ctx.shadowColor='rgba(120,140,160,.55)';ctx.shadowBlur=3;
+          ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
+        ctx.globalAlpha=1;raf=requestAnimationFrame(dib);}
+      function play(v){vivo=v;if(v&&!raf)raf=requestAnimationFrame(dib);}
+      iniciar();var tr;window.addEventListener('resize',function(){clearTimeout(tr);tr=setTimeout(iniciar,200);});
+      if('IntersectionObserver' in window){new IntersectionObserver(function(e){play(e[0].isIntersecting);}).observe(cv);}else play(true);
+    })();
+    </script>
   </section>
 
   {%- comment -%} 2 · Universo de Marcas {%- endcomment -%}

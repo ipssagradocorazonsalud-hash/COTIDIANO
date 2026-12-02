@@ -335,3 +335,9 @@ body{background:var(--rt-blanco)}
 .rt-grid-mas{text-align:center;margin:36px 0 0}
 /* Fotos cuadradas: el catálogo usa fotos 1:1, así se ven completas (sin cortar la marca COTIDIANO) */
 .rt-mc .rt-prod-img,.rt-mb .rt-prod-img{aspect-ratio:1/1}
+/* Hero de Navidad: botón real bajo el lema y nieve cayendo */
+.rt-hero-navidad{background:#F3E7CF}
+.rt-hero-navidad .rt-hero-cta{left:6.2%;top:69%;width:21%;height:7.2%;background:var(--rt-verde);color:var(--rt-crema)}
+.rt-nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.rt-hero-navidad .rt-hero-cta{z-index:3}
+@media(max-width:749px){.rt-hero-navidad .rt-hero-cta{display:none}.rt-hero-navidad .rt-nieve{height:calc(100% - 30px)}.rt-hero-navidad .rt-hero-cta-m{background:var(--rt-verde);color:var(--rt-crema)}}
