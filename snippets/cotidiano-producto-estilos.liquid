@@ -36,9 +36,12 @@
   .variant-picker .ct-tallas .ct-t:hover{border-color:#9A9A9A}
   /* Seleccionada: negra con borde lima y check */
   .variant-picker .ct-tallas .ct-t:has(input:checked),
-  .variant-picker .ct-tallas:has(input[value="40"]:checked) .ct-t-proxy{background:var(--ct-negro);border:3px solid var(--ct-lima);color:#fff;box-shadow:0 0 0 2px rgba(166,242,12,.35)}
+  .variant-picker .ct-tallas.ct-40m:has(input[value="40"]:checked) .ct-t-proxy{background:var(--ct-negro);border:3px solid var(--ct-lima);color:#fff;box-shadow:0 0 0 2px rgba(166,242,12,.35)}
   .variant-picker .ct-tallas .ct-t:has(input:checked)::before,
-  .variant-picker .ct-tallas:has(input[value="40"]:checked) .ct-t-proxy::before{display:block !important;content:"" !important;position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--ct-lima) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230B0B0B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");opacity:1;transform:none;inset-inline-start:12px}
+  .variant-picker .ct-tallas.ct-40m:has(input[value="40"]:checked) .ct-t-proxy::before{display:block !important;content:"" !important;position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--ct-lima) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230B0B0B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");opacity:1;transform:none;inset-inline-start:12px}
+  /* La 40 EUR elegida desde "Mujer": solo se marca esa fila, no la de Hombre */
+  .variant-picker .ct-tallas.ct-40m .ct-t:not(.ct-t-proxy):has(input[value="40"]:checked){background:#fff;border:2px solid #D6D6D6;color:var(--ct-negro);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .variant-picker .ct-tallas.ct-40m .ct-t:not(.ct-t-proxy):has(input[value="40"]:checked)::before{display:none !important}
   /* Agotada */
   .variant-picker .ct-tallas .ct-t-agot{opacity:.45}
   .variant-picker .ct-tallas .ct-t-agot .ct-eq{text-decoration:line-through}
@@ -47,7 +50,7 @@
     .variant-picker .ct-tallas .ct-t{min-height:40px;padding-left:38px !important;padding-right:10px !important}
     .variant-picker .ct-tallas .ct-col{font-size:1.05rem}
     .variant-picker .ct-tallas .ct-eq{font-size:clamp(.62rem,2.9vw,.74rem)}
-    .variant-picker .ct-tallas .ct-t:has(input:checked)::before,.variant-picker .ct-tallas:has(input[value="40"]:checked) .ct-t-proxy::before{left:10px;inset-inline-start:10px;width:19px;height:19px;margin-top:-9.5px}
+    .variant-picker .ct-tallas .ct-t:has(input:checked)::before,.variant-picker .ct-tallas.ct-40m:has(input[value="40"]:checked) .ct-t-proxy::before{left:10px;inset-inline-start:10px;width:19px;height:19px;margin-top:-9.5px}
   }
 
   /* ===== Guía de tallas: negro con subrayado lima ===== */
@@ -64,3 +67,20 @@
   .product-details .shopify-payment-button__button--unbranded::before{content:"";display:inline-block;width:19px;height:19px;margin-right:8px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z' fill='none' stroke='%230B0B0B' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
   .product-details .shopify-payment-button__button--unbranded:hover{background:#97E000 !important}
 </style>
+<script>
+  /* COTIDIANO · la 40 EUR está en Mujer (39 COL) y en Hombre (38 COL): recuerda cuál fila tocó el cliente
+     y la vuelve a marcar aunque el tema redibuje el selector al cambiar de variante */
+  (function(){
+    if (window.ctT40Listo) return; window.ctT40Listo = true;
+    var lado = 'h', pend = false;
+    function aplicar(){ pend = false; document.querySelectorAll('.ct-tallas').forEach(function(f){ f.classList.toggle('ct-40m', lado === 'm'); }); }
+    function luego(){ if (!pend) { pend = true; requestAnimationFrame(aplicar); } }
+    document.addEventListener('click', function(e){
+      var l = e.target.closest && e.target.closest('.ct-tallas .ct-t'); if (!l) return;
+      if (l.classList.contains('ct-t-proxy')) lado = 'm';
+      else if (l.querySelector('input[value="40"]')) lado = 'h';
+      aplicar();
+    }, true);
+    new MutationObserver(luego).observe(document.documentElement, {childList: true, subtree: true});
+  })();
+</script>
