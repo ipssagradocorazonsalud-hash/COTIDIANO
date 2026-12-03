@@ -71,7 +71,7 @@
             {%- assign h = partes[0] | strip -%}
             {%- assign c = partes[1] | strip -%}
             {%- assign p = all_products[h] -%}
-            {%- if p.id -%}{%- render 'cotidiano-mb-tarjeta', p: p, col: c -%}{%- endif -%}
+            {%- if p.id and p.available and p.featured_image -%}{%- render 'cotidiano-mb-tarjeta', p: p, col: c -%}{%- endif -%}
           {%- endfor -%}
         {%- else -%}
           {%- for p in mcol.products limit: 12 -%}{%- render 'cotidiano-mb-tarjeta', p: p, col: '' -%}{%- endfor -%}
