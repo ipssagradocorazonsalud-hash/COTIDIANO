@@ -76,6 +76,7 @@
     function aplicar(){ pend = false; document.querySelectorAll('.ct-tallas').forEach(function(f){ f.classList.toggle('ct-40m', lado === 'm'); }); }
     function luego(){ if (!pend) { pend = true; requestAnimationFrame(aplicar); } }
     document.addEventListener('click', function(e){
+      if (e.target.tagName === 'INPUT') return; /* el clic que el navegador reenvía al radio */
       var l = e.target.closest && e.target.closest('.ct-tallas .ct-t'); if (!l) return;
       if (l.classList.contains('ct-t-proxy')) lado = 'm';
       else if (l.querySelector('input[value="40"]')) lado = 'h';
