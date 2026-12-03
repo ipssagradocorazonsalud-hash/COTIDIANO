@@ -1,32 +1,84 @@
 {%- comment -%}
   COTIDIANO® · Etiqueta completa de talla a partir de la talla EUR guardada en la variante.
-  Ej.: "40" → "38 COL / 7.0 US / 40 EUR / 25 CM (MEN)". Si la talla no está en la tabla (niños), se muestra tal cual.
-  Recibe: valor. Tabla también en assets (JS de la vista rápida): busca TALLAS_COL en sections/cotidiano-home.liquid.
+  Ej.: "43" → "41 COL / 9.5 US / 43 EUR / 27.5 CM (MEN)". Si la talla no está en la tabla (niños), se muestra tal cual.
+  Recibe:
+    valor  → talla EUR de la variante
+    genero → 'wm' para forzar la equivalencia de mujer (solo cambia la 40 EUR, que existe en las dos tablas)
+    html   → true: número COL grande + equivalencias en spans (selector "Elige tu talla")
+  Tabla también en JS de la vista rápida: busca TALLAS_COL en sections/cotidiano-home.liquid.
 {%- endcomment -%}
 {%- liquid
   assign v = valor | strip
+  assign col = ''
   case v
     when '35'
-      echo '34 COL / 5.0 US / 35 EUR / 22 CM (WM)'
+      assign col = '34'
+      assign us = '5.0'
+      assign cm = '22'
+      assign g = 'WM'
     when '36'
-      echo '35 COL / 5.5 US / 36 EUR / 22.5 CM (WM)'
+      assign col = '35'
+      assign us = '5.5'
+      assign cm = '22.5'
+      assign g = 'WM'
     when '37'
-      echo '36 COL / 6.0 US / 37 EUR / 23 CM (WM)'
+      assign col = '36'
+      assign us = '6.0'
+      assign cm = '23'
+      assign g = 'WM'
     when '38'
-      echo '37 COL / 7.0 US / 38 EUR / 24 CM (WM)'
+      assign col = '37'
+      assign us = '7.0'
+      assign cm = '24'
+      assign g = 'WM'
     when '39'
-      echo '38 COL / 7.5 US / 39 EUR / 25 CM (WM)'
+      assign col = '38'
+      assign us = '7.5'
+      assign cm = '25'
+      assign g = 'WM'
     when '40'
-      echo '38 COL / 7.0 US / 40 EUR / 25 CM (MEN)'
+      if genero == 'wm'
+        assign col = '39'
+        assign us = '8.0'
+        assign cm = '25.5'
+        assign g = 'WM'
+      else
+        assign col = '38'
+        assign us = '7.0'
+        assign cm = '25'
+        assign g = 'MEN'
+      endif
     when '41'
-      echo '39 COL / 8.0 US / 41 EUR / 26 CM (MEN)'
+      assign col = '39'
+      assign us = '8.0'
+      assign cm = '26'
+      assign g = 'MEN'
     when '42'
-      echo '40 COL / 8.5 US / 42 EUR / 26.5 CM (MEN)'
+      assign col = '40'
+      assign us = '8.5'
+      assign cm = '26.5'
+      assign g = 'MEN'
     when '43'
-      echo '41 COL / 9.5 US / 43 EUR / 27 CM (MEN)'
+      assign col = '41'
+      assign us = '9.5'
+      assign cm = '27.5'
+      assign g = 'MEN'
     when '44'
-      echo '42 COL / 10 US / 44 EUR / 28 CM (MEN)'
-    else
-      echo v | escape
+      assign col = '42'
+      assign us = '10.0'
+      assign cm = '28'
+      assign g = 'MEN'
+    when '45'
+      assign col = '43'
+      assign us = '11.0'
+      assign cm = '29'
+      assign g = 'MEN'
   endcase
 -%}
+{%- if col == '' -%}
+  {%- if html -%}<b class="ct-col">{{ v | escape }}</b>{%- else -%}{{ v | escape }}{%- endif -%}
+{%- elsif html -%}
+  <b class="ct-col">{{ col }}</b><span class="ct-eq"><span class="ct-dash" aria-hidden="true">—</span> COL / {{ us }} US / {{ v }} EUR / {{ cm }} CM ({{ g }})</span>
+{%- else -%}
+  {{ col }} COL / {{ us }} US / {{ v }} EUR / {{ cm }} CM ({{ g }})
+{%- endif -%}

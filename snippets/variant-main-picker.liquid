@@ -93,8 +93,40 @@
             ref="fieldsets[]"
             {{ option_id_attribute }}
           >
-            <legend>
-              {{ product_option.name | escape -}}
+            {%- liquid
+              # COTIDIANO · "Elige tu talla": grupos Mujer / Hombre (la 40 EUR va en los dos)
+              assign ct_agrupar = false
+              assign ct_es_talla = false
+              if on_cot contains 'talla' or on_cot contains 'size'
+                if variant_style != 'swatch'
+                  assign ct_es_talla = true
+                endif
+              endif
+              if ct_es_talla
+                assign ct_hay_m = false
+                assign ct_hay_h = false
+                assign ct_idx40 = -1
+                assign ct_av40 = true
+                for ct_x in product_option.values
+                  assign ct_n = ct_x.name | strip | plus: 0
+                  if ct_n >= 35 and ct_n <= 39
+                    assign ct_hay_m = true
+                  elsif ct_n >= 41 and ct_n <= 45
+                    assign ct_hay_h = true
+                  elsif ct_n == 40
+                    assign ct_idx40 = forloop.index0
+                    assign ct_av40 = ct_x.available
+                  endif
+                endfor
+                if ct_hay_m or ct_hay_h
+                  assign ct_agrupar = true
+                endif
+                assign ct_m_hecho = false
+                assign ct_h_hecho = false
+              endif
+            -%}
+            <legend{% if ct_es_talla %} class="ct-t-leg"{% endif %}>
+              {%- if ct_es_talla -%}Elige tu talla{%- else -%}{{ product_option.name | escape -}}{%- endif -%}
               {%- if variant_style == 'swatch' -%}
                 <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
               {%- endif %}
@@ -103,11 +135,42 @@
               {% if product_option_value.size > longest_value and option_id_attribute %}
                 {% assign longest_value = product_option_value.size %}
               {% endif %}
+              {%- liquid
+                assign ct_g = ''
+                if ct_agrupar
+                  assign ct_n = product_option_value.name | strip | plus: 0
+                  if ct_n >= 35 and ct_n <= 39
+                    assign ct_g = 'm'
+                  elsif ct_n >= 41 and ct_n <= 45
+                    assign ct_g = 'h'
+                  elsif ct_n == 40
+                    if ct_hay_h
+                      assign ct_g = 'h'
+                    else
+                      assign ct_g = 'm'
+                    endif
+                  endif
+                endif
+              -%}
+              {%- if ct_g == 'm' and ct_m_hecho == false -%}
+                {%- assign ct_m_hecho = true -%}
+                <div class="ct-t-grp" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="5.5"/><path d="M12 14v8M8.5 18.5h7"/></svg>Mujer</div>
+              {%- endif -%}
+              {%- if ct_g == 'h' and ct_h_hecho == false -%}
+                {%- assign ct_h_hecho = true -%}
+                {%- if ct_hay_m and ct_idx40 >= 0 -%}
+                  <label class="variant-option__button-label ct-t ct-t-proxy{% unless ct_av40 %} ct-t-agot{% endunless %}" for="ctT-{{ block.id }}-{{ product_resource.id }}-{{ product_option.position }}-{{ ct_idx40 }}">
+                    <span class="variant-option__button-label__text">{%- render 'cotidiano-talla', valor: '40', genero: 'wm', html: true -%}</span>
+                  </label>
+                {%- endif -%}
+                <div class="ct-t-grp" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M14.5 4H20v5.5"/></svg>Hombre</div>
+              {%- endif -%}
               <label
-                class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}"
+                class="variant-option__button-label{% if ct_es_talla %} ct-t{% unless product_option_value.available %} ct-t-agot{% endunless %}{% endif %}{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}"
               >
                 <input
                   type="radio"
+                  id="ctT-{{ block.id }}-{{ product_resource.id }}-{{ product_option.position }}-{{ forloop.index0 }}"
                   name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
                   value="{{ product_option_value | escape }}"
                   aria-label="{{ product_option_value.name | escape }}{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
@@ -160,7 +223,13 @@
                     data-key="variant-option-text"
                   >
                     {%- assign on_cot = product_option.name | downcase -%}
-                    {%- if on_cot contains 'talla' or on_cot contains 'size' -%}
+                    {%- if ct_es_talla -%}
+                      {%- if ct_g == 'm' -%}
+                        {%- render 'cotidiano-talla', valor: product_option_value.name, genero: 'wm', html: true -%}
+                      {%- else -%}
+                        {%- render 'cotidiano-talla', valor: product_option_value.name, html: true -%}
+                      {%- endif -%}
+                    {%- elsif on_cot contains 'talla' or on_cot contains 'size' -%}
                       {%- render 'cotidiano-talla', valor: product_option_value.name -%}
                     {%- else -%}
                       {{- product_option_value | escape -}}

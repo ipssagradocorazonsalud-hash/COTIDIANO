@@ -216,7 +216,7 @@
             "guia_tallas_ct01": {
               "type": "guia-tallas",
               "settings": {
-                "texto": "Guía de tallas: encuentra tu talla"
+                "texto": "Guía de tallas"
               },
               "blocks": {}
             },
