@@ -93,63 +93,12 @@
             ref="fieldsets[]"
             {{ option_id_attribute }}
           >
-            {%- liquid
-              # COTIDIANO · "Elige tu talla": tabla COL / EUR / US; al elegir una talla se marca toda la columna
-              assign ct_es_talla = false
-              if on_cot contains 'talla' or on_cot contains 'size'
-                if variant_style != 'swatch'
-                  assign ct_es_talla = true
-                endif
-              endif
-            -%}
-            <legend{% if ct_es_talla %} class="ct-t-leg"{% endif %}>
-              {%- if ct_es_talla -%}Elige tu talla{%- else -%}{{ product_option.name | escape -}}{%- endif -%}
+            <legend>
+              {{ product_option.name | escape -}}
               {%- if variant_style == 'swatch' -%}
                 <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
               {%- endif %}
             </legend>
-            {%- if ct_es_talla -%}
-              <div class="ct-tt" style="--ct-n: {{ product_option.values.size }};">
-                <span class="ct-tt-bar" style="grid-row: 1;"></span><span class="ct-tt-bar" style="grid-row: 2;"></span><span class="ct-tt-bar" style="grid-row: 3;"></span>
-                <span class="ct-tt-h" style="grid-row: 1;" aria-hidden="true">COL</span><span class="ct-tt-h" style="grid-row: 2;" aria-hidden="true">EUR</span><span class="ct-tt-h" style="grid-row: 3;" aria-hidden="true">US</span>
-                {%- for product_option_value in product_option.values -%}
-                  {%- capture ct_col -%}{%- render 'cotidiano-talla', valor: product_option_value.name, parte: 'col' -%}{%- endcapture -%}
-                  {%- capture ct_us -%}{%- render 'cotidiano-talla', valor: product_option_value.name, parte: 'us' -%}{%- endcapture -%}
-                  <label class="ct-tt-c{% if forloop.first %} ct-tt-1{% endif %}{% unless product_option_value.available %} ct-tt-agot{% endunless %}" style="--c: {{ forloop.index | plus: 1 }};">
-                    <input
-                      type="radio"
-                      id="ctT-{{ block.id }}-{{ product_resource.id }}-{{ product_option.position }}-{{ forloop.index0 }}"
-                      name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
-                      value="{{ product_option_value | escape }}"
-                      aria-label="Talla COL {{ ct_col | strip }}, EUR {{ product_option_value.name | escape }}, US {{ ct_us | strip }}{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
-                      {% if product_option_value.available == false %}
-                        aria-disabled="true"
-                      {% endif %}
-                      data-previous-checked="false"
-                      data-fieldset-index="{{ fieldset_index }}"
-                      data-input-index="{{ forloop.index0 }}"
-                      data-input-id="{{ product_option.position }}-{{ forloop.index0 }}"
-                      data-option-name="{{ product_option.name | escape }}"
-                      data-option-value-id="{{ product_option_value.id }}"
-                      data-option-available="{{ product_option_value.available }}"
-                      data-connected-product-url="{{ product_option_value.product_url }}"
-                      {% if product_option_value.variant.id %}
-                        data-variant-id="{{ product_option_value.variant.id }}"
-                      {% endif %}
-                      {% if product_option_value.selected %}
-                        data-current-checked="true"
-                        checked
-                      {% else %}
-                        data-current-checked="false"
-                      {% endif %}
-                    >
-                    <span class="ct-tt-v" style="grid-row: 1;" aria-hidden="true">{{ ct_col | strip }}</span>
-                    <span class="ct-tt-v" style="grid-row: 2;" aria-hidden="true">{{ product_option_value.name | escape }}</span>
-                    <span class="ct-tt-v" style="grid-row: 3;" aria-hidden="true">{{ ct_us | strip }}</span>
-                  </label>
-                {%- endfor -%}
-              </div>
-            {%- else -%}
             {%- for product_option_value in product_option.values -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}
                 {% assign longest_value = product_option_value.size %}
@@ -159,7 +108,6 @@
               >
                 <input
                   type="radio"
-                  id="ctT-{{ block.id }}-{{ product_resource.id }}-{{ product_option.position }}-{{ forloop.index0 }}"
                   name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
                   value="{{ product_option_value | escape }}"
                   aria-label="{{ product_option_value.name | escape }}{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
@@ -222,7 +170,6 @@
                 {% render 'strikethrough-variant', product_option: product_option_value %}
               </label>
             {%- endfor -%}
-            {%- endif -%}
             {% if option_id_attribute %}
               {% style %}
                 [data-option-id="{{ fieldset_id }}"] {

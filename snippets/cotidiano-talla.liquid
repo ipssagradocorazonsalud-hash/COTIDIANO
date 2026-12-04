@@ -1,51 +1,32 @@
 {%- comment -%}
-  COTIDIANO® · Equivalencias de talla a partir de la talla EUR guardada en la variante.
-  Tabla de la tienda (COL = EUR − 2): COL 37 / EUR 39 / US 7.5 … COL 44 / EUR 46 / US 11 (medio punto US por talla).
-  Recibe:
-    valor → talla EUR de la variante
-    parte → 'col' o 'us' devuelve solo ese número; vacío devuelve "COL 41 / EUR 43 / US 9.5"
-  Si la talla no es un número de la tabla (35 a 46), se muestra tal cual.
+  COTIDIANO® · Etiqueta completa de talla a partir de la talla EUR guardada en la variante.
+  Ej.: "40" → "38 COL / 7.0 US / 40 EUR / 25 CM (MEN)". Si la talla no está en la tabla (niños), se muestra tal cual.
+  Recibe: valor. Tabla también en assets (JS de la vista rápida): busca TALLAS_COL en sections/cotidiano-home.liquid.
 {%- endcomment -%}
 {%- liquid
   assign v = valor | strip
-  assign col = ''
-  assign us = ''
   case v
     when '35'
-      assign us = '5.5'
+      echo '34 COL / 5.0 US / 35 EUR / 22 CM (WM)'
     when '36'
-      assign us = '6'
+      echo '35 COL / 5.5 US / 36 EUR / 22.5 CM (WM)'
     when '37'
-      assign us = '6.5'
+      echo '36 COL / 6.0 US / 37 EUR / 23 CM (WM)'
     when '38'
-      assign us = '7'
+      echo '37 COL / 7.0 US / 38 EUR / 24 CM (WM)'
     when '39'
-      assign us = '7.5'
+      echo '38 COL / 7.5 US / 39 EUR / 25 CM (WM)'
     when '40'
-      assign us = '8'
+      echo '38 COL / 7.0 US / 40 EUR / 25 CM (MEN)'
     when '41'
-      assign us = '8.5'
+      echo '39 COL / 8.0 US / 41 EUR / 26 CM (MEN)'
     when '42'
-      assign us = '9'
+      echo '40 COL / 8.5 US / 42 EUR / 26.5 CM (MEN)'
     when '43'
-      assign us = '9.5'
+      echo '41 COL / 9.5 US / 43 EUR / 27 CM (MEN)'
     when '44'
-      assign us = '10'
-    when '45'
-      assign us = '10.5'
-    when '46'
-      assign us = '11'
+      echo '42 COL / 10 US / 44 EUR / 28 CM (MEN)'
+    else
+      echo v | escape
   endcase
-  if us != ''
-    assign col = v | plus: 0 | minus: 2
-  endif
 -%}
-{%- if us == '' -%}
-  {%- if parte == 'col' or parte == 'us' -%}–{%- else -%}{{ v | escape }}{%- endif -%}
-{%- elsif parte == 'col' -%}
-  {{ col }}
-{%- elsif parte == 'us' -%}
-  {{ us }}
-{%- else -%}
-  COL {{ col }} / EUR {{ v }} / US {{ us }}
-{%- endif -%}

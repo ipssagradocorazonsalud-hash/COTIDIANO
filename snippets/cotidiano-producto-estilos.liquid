@@ -1,5 +1,5 @@
 {%- comment -%}
-  Ajustes visuales de Cotidiano para la página de producto y la vista rápida (se incluye en todas las páginas desde layout/theme.liquid).
+  Ajustes visuales de Cotidiano para la página de producto (se incluye desde layout/theme.liquid).
   Botones de color y talla más compactos: se ajustan al texto en vez de ocupar media pantalla cada uno.
 {%- endcomment -%}
 <style>
@@ -17,46 +17,4 @@
   @media (max-width:749px){
     .variant-picker .variant-option--buttons .variant-option__button-label{padding-inline:11px;font-size:.78rem}
   }
-
-  /* ===== "Elige tu talla": tabla COL / EUR / US. Al elegir una talla se marca toda su columna ===== */
-  .variant-picker{--ct-lima:#7CF21A;--ct-negro:#0B0B0B}
-  .variant-picker .ct-tallas{display:block;width:100%}
-  .variant-picker .ct-tallas legend.ct-t-leg{position:relative;margin:0 0 14px;padding:0 0 9px;font-size:clamp(1.15rem,4.6vw,1.45rem);font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1;text-transform:uppercase;color:var(--ct-negro)}
-  .variant-picker .ct-tallas legend.ct-t-leg::after{content:"";position:absolute;left:46%;bottom:0;width:38%;height:9px;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M3 9C35 3 80 1.5 117 4' fill='none' stroke='%237CF21A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")}
-  .ct-tt{position:relative;display:grid;grid-template-columns:76px repeat(var(--ct-n),minmax(38px,1fr));grid-template-rows:repeat(3,46px);row-gap:8px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:1px}
-  .ct-tt-bar{grid-column:1/-1;z-index:0;border:3px solid var(--ct-lima);border-radius:999px;background:#F3F3F1}
-  .ct-tt-h{grid-column:1;z-index:3;position:sticky;left:0;display:flex;align-items:center;justify-content:center;margin:3px 0 3px 3px;padding-right:10px;border-radius:999px 0 0 999px;background:var(--ct-negro);color:#fff;font-size:1.05rem;font-weight:900;letter-spacing:-.01em;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
-  .ct-tt-h::after{content:"";position:absolute;inset:0;z-index:-1}
-  .ct-tt-c{display:contents;cursor:pointer}
-  .ct-tt-c input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-  .ct-tt-v{grid-column:var(--c);z-index:1;position:relative;display:flex;align-items:center;justify-content:center;margin:6px 3px;border-radius:999px;color:var(--ct-negro);font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .15s,color .15s}
-  .ct-tt-v::before{content:"";position:absolute;left:-4px;top:22%;bottom:22%;width:3px;border-radius:2px;background:var(--ct-lima)}
-  .ct-tt-1 .ct-tt-v::before{display:none}
-  .ct-tt-c:hover .ct-tt-v{background:rgba(124,242,26,.22)}
-  /* Columna elegida: las tres tallas equivalentes se marcan juntas */
-  .ct-tt-c:has(input:checked) .ct-tt-v{background:var(--ct-negro);color:var(--ct-lima);font-weight:900;box-shadow:0 0 0 2px var(--ct-lima)}
-  .ct-tt-c:has(input:focus-visible) .ct-tt-v{outline:2px solid var(--ct-negro);outline-offset:1px}
-  .ct-tt-agot .ct-tt-v{opacity:.35;text-decoration:line-through;font-weight:600}
-  .ct-tt-agot:has(input:checked) .ct-tt-v{opacity:.6}
-  @media (max-width:749px){
-    .ct-tt{grid-template-columns:54px repeat(var(--ct-n),minmax(30px,1fr));grid-template-rows:repeat(3,40px);row-gap:6px}
-    .ct-tt-bar{border-width:2.5px}
-    .ct-tt-h{font-size:.8rem;padding-right:7px}
-    .ct-tt-v{font-size:.84rem;margin:5px 1px}
-    .ct-tt-v::before{left:-2px;width:2px}
-  }
-
-  /* ===== Guía de tallas: negro con subrayado lima ===== */
-  .ctg .ctg-link{color:#0B0B0B;font-size:.92rem;font-weight:800;text-decoration:none;gap:8px;padding:8px 0 4px}
-  .ctg .ctg-link span{background:linear-gradient(#A6F20C,#A6F20C) no-repeat 0 100%/100% 5px;padding-bottom:2px;border-radius:2px;background-size:100% 3px}
-  .ctg .ctg-link svg{width:20px;height:20px;stroke-width:1.8}
-
-  /* ===== Cantidad + Agregar al carrito + Comprar ahora ===== */
-  .product-details .quantity-selector{border:2px solid #E2E2E2;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.07);min-height:48px}
-  .product-details .quantity-selector input{font-size:1rem;font-weight:600}
-  .product-details .add-to-cart-button{min-height:48px;border-radius:14px !important;background:#0B0B0B !important;color:#fff !important;border:none !important;font-size:.95rem;font-weight:800;letter-spacing:0;text-transform:none;box-shadow:0 6px 16px rgba(0,0,0,.18)}
-  .product-details .add-to-cart-button .add-to-cart-icon svg{width:20px;height:20px}
-  .product-details .shopify-payment-button__button--unbranded{display:flex !important;flex-direction:row !important;align-items:center;justify-content:center;min-height:50px;border-radius:14px !important;background:#A6F20C !important;color:#0B0B0B !important;font-size:1rem !important;font-weight:900 !important;text-transform:none;box-shadow:0 6px 16px rgba(120,180,0,.28)}
-  .product-details .shopify-payment-button__button--unbranded::before{content:"";display:inline-block;width:19px;height:19px;margin-right:8px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z' fill='none' stroke='%230B0B0B' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
-  .product-details .shopify-payment-button__button--unbranded:hover{background:#97E000 !important}
 </style>
